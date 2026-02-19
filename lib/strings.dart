@@ -32,9 +32,9 @@ class Strings {
   ];
 
   static const List<String> BURC_GENEL_OZELLIKLERI = [
-    "\tGenel Özellikler\n\n"
+    "\tGenel Özellikler\n\n" // \t başına tab boşluğu koyar  \n\n 1 boşlujk bırakır
         "\tYönetici yıldızınız: Mars\n\n"
-        "\tGrubunuz: Ateş\n\n"
+        "\tGrubunuz: Ateş\n\n" // \n tek satır aşağı iner
         "\tUğurlu gününüz: Salı\n\n"
         "\tUğurlu sayınız: 8\n\n"
         "\tUğurlu renginiz: Ateş kırmızısı\n\n"

@@ -1,7 +1,5 @@
-
 import 'package:burclar_rehberi/burc_listesi.dart';
 import 'package:flutter/material.dart';
-// ignore: depend_on_referenced_packages
 import 'package:burclar_rehberi/burc_listesi.dart';
 
 void main() {
@@ -9,19 +7,20 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({ Key? key }) : super(key: key);
+  const MyApp({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    Scaffold(
+      body: Center(
+        child: Image.asset("images/akrep_buyuk8.png"),
+      ),
+    );
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        primarySwatch: Colors.pink
-      ),
+      theme: ThemeData(primarySwatch: Colors.pink),
       home: BurcListesi(),
     );
   }
 }
-
-
-

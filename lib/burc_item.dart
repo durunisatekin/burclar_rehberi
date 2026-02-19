@@ -4,22 +4,28 @@ import 'package:flutter/material.dart';
 // ignore: depend_on_referenced_packages
 
 class BurcItem extends StatelessWidget {
-  final Burc listelenenBurc;
+  // bu ekrana çizilecek , değişmeyen bir arayüz parçası oluşturuyorum
+  final Burc
+      listelenenBurc; // Bu widget oluşturulduktan sonra değişmemesi gereken veri
+
   const BurcItem({required this.listelenenBurc, Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     var myTextStyle = Theme.of(context).textTheme;
     return Padding(
-      padding: const EdgeInsets.all(4.0),
+      // bu widget'ın içine boşluk koymaktır içrik ile kenarı arasına mesafe koymak
+      padding: const EdgeInsets.all(
+          4.0), // kenarlardan içeri ne kadar gireceğini söyler
       child: Card(
-        elevation: 4,
+        elevation: 4, // gölge yüksekliği
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: ListTile(
             onTap: () {
               Navigator.of(context).push(
                 MaterialPageRoute(
+                  // ekranı animasyonlu şekilde açma yöntemi
                   builder: (context) => BurcDetay(secilenBurc: listelenenBurc),
                 ),
               );
