@@ -1,65 +1,99 @@
-import 'package:flutter/material.dart'; // flutter'ın hazır UI araç kutusu
-import 'package:burclar_rehberi/burc.dart';
+import 'package:flutter/material.dart';
+import 'package:palette_generator/palette_generator.dart';
+import 'burc.dart';
 
 class BurcDetay extends StatefulWidget {
-  // yeni bir ekran oluşturuyoruz stateful= değişebilen ekran
   final Burc secilenBurc;
-  // önceki sayfadan gelen veri
-  // statefulwidget içindeki tüm değişkenler final olmak zorunda
-  const BurcDetay({required this.secilenBurc, Key? key}) : super(key: key);
+
+  const BurcDetay({super.key, required this.secilenBurc});
 
   @override
-  createState() => _BurcDetayState();
-  // bir kez atanır derleme anında sabitir ve flıutterı yenıden olusturmaz ,doğru performans ve mimari için kullanılır
+  State<BurcDetay> createState() => _BurcDetayState();
 }
 
 class _BurcDetayState extends State<BurcDetay> {
-  Color appbarRengi = Colors.pink; // palette olmadığı için sabit renk verdik
+  Color appbarRengi = Colors.pink;
 
   @override
   void initState() {
     super.initState();
-    print('init state çalıstı');
-  } // ekran ilk açıldığında sadece 1 kez çalışır
-  // genelde api çağrılır hesaplama yapılır, renk belirlenir
+    _appBarRenginiBul();
+  }
+
+  Future<void> _appBarRenginiBul() async {
+    final PaletteGenerator paletteGenerator =
+        await PaletteGenerator.fromImageProvider(
+      AssetImage("images/${widget.secilenBurc.burcBuyukResim}"),
+    );
+
+    setState(() {
+      appbarRengi =
+          paletteGenerator.vibrantColor?.color ??
+          paletteGenerator.dominantColor?.color ??
+          Colors.pink;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    //  flutter her ekranı yenilediğinde burayı çalıştırır , context= widget'ın uygylamadakı konumu
-    print('build çalıstı');
+    final textColor =
+        ThemeData.estimateBrightnessForColor(appbarRengi) ==
+                Brightness.dark
+            ? Colors.white
+            : Colors.black;
+
     return Scaffold(
-      // sayfa iskeleti olmazsa; snackbar çalışmaz appbar düzgün davranmaz
       body: CustomScrollView(
-        // özel kaydırılablir ekran
-        // normal column değil gelişmiş scroll sistemi
         slivers: [
-          // scroll içindekini parçalar
-          // sliver = kaydırıldıkça davranışı değişen widget
           SliverAppBar(
-            // kaydırınca küçülen üst bar
-            expandedHeight: 250, // açık halde yüksekliği
-            pinned: true, // yukarı çıkınca sabit kalır
+            expandedHeight: 300,
+            pinned: true,
             backgroundColor: appbarRengi,
             flexibleSpace: FlexibleSpaceBar(
-              // büyüyüp küçülen AppBar içeriği
+              centerTitle: true,
               title: Text(
-                  "${widget.secilenBurc.burcAdi} Burcu ve Özellikleri"), // widget. = statefulwidgettan gelen veri
-              centerTitle: true, // ortala
-              background: Image.asset(
-                'images/${widget.secilenBurc.burcBuyukResim}',
-                fit: BoxFit.cover,
-              ), // telefona gömülü resmi göster
+                "${widget.secilenBurc.burcAdi} Burcu",
+                style: TextStyle(
+                  color: textColor,
+                  fontWeight: FontWeight.bold,
+                ),
+                
+              ),
+              background: Hero(
+                tag: widget.secilenBurc.burcAdi,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image.asset(
+                      "images/${widget.secilenBurc.burcBuyukResim}",
+                      fit: BoxFit.cover,
+                    ),
+                    Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            appbarRengi.withOpacity(0.8),
+                            appbarRengi.withOpacity(0.2),
+                          ],
+                          begin: Alignment.bottomCenter,
+                          end: Alignment.topCenter,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
           SliverToBoxAdapter(
-            // normal widget'ı sliver içine koyamaya yarar
-            child: Container(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
               child: Text(
-                widget.secilenBurc
-                    .burcDetayi, // burç açıklaması ekrana yazdırılıyor
+                widget.secilenBurc.burcDetayi,
                 style: Theme.of(context)
                     .textTheme
-                    .titleMedium, // uygulamanın temasındaki yazı stilini kullan
+                    .bodyLarge
+                    ?.copyWith(height: 1.6),
               ),
             ),
           ),

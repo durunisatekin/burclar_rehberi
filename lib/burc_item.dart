@@ -1,49 +1,69 @@
-import 'package:burclar_rehberi/burc.dart';
-import 'package:burclar_rehberi/burc_detay.dart';
 import 'package:flutter/material.dart';
-// ignore: depend_on_referenced_packages
+import 'burc.dart';
+import 'burc_detay.dart';
 
 class BurcItem extends StatelessWidget {
-  // bu ekrana çizilecek , değişmeyen bir arayüz parçası oluşturuyorum
-  final Burc
-      listelenenBurc; // Bu widget oluşturulduktan sonra değişmemesi gereken veri
+  final Burc listelenenBurc ;
 
-  const BurcItem({required this.listelenenBurc, Key? key}) : super(key: key);
+  const BurcItem({
+    super.key,
+    required this.listelenenBurc,
+  });
 
-  @override
+  
+   @override
   Widget build(BuildContext context) {
-    var myTextStyle = Theme.of(context).textTheme;
+    final TextTheme = Theme.of(context).textTheme;
+
     return Padding(
-      // bu widget'ın içine boşluk koymaktır içrik ile kenarı arasına mesafe koymak
-      padding: const EdgeInsets.all(
-          4.0), // kenarlardan içeri ne kadar gireceğini söyler
+      padding: const EdgeInsets.symmetric(horizontal: 12
+      , vertical: 6),
       child: Card(
-        elevation: 4, // gölge yüksekliği
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: ListTile(
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  // ekranı animasyonlu şekilde açma yöntemi
-                  builder: (context) => BurcDetay(secilenBurc: listelenenBurc),
+        elevation: 6,
+        shadowColor: Colors.black26,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) =>
+                  BurcDetay(secilenBurc: listelenenBurc),
+              ),
+            );
+          },
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Hero(
+                tag: listelenenBurc.burcAdi,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.asset(
+                    "images/${listelenenBurc.burcKucukResim}",
+                    width: 60,
+                    height: 60,
+                    fit: BoxFit.cover,
+                  ),
                 ),
-              );
-            },
-            leading: Image.asset(
-              "images/" + listelenenBurc.burcKucukResim,
-            ),
-            title: Text(
-              listelenenBurc.burcAdi,
-              style: myTextStyle.headlineSmall,
-            ),
-            subtitle: Text(
-              listelenenBurc.burcTarihi,
-              style: myTextStyle.titleMedium,
-            ),
-            trailing: Icon(
-              Icons.arrow_forward_ios,
-              color: Colors.pink,
+              ),
+              title: Text(
+                listelenenBurc.burcAdi,
+                style: TextTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              subtitle: Text(
+                listelenenBurc.burcTarihi,
+                style: TextTheme.bodyMedium,
+              ),
+              trailing: Icon(
+                Icons.arrow_forward_ios_rounded,
+                color: Theme.of(context).colorScheme.primary,
+              ),
             ),
           ),
         ),

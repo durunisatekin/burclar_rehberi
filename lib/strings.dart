@@ -213,4 +213,34 @@ class Strings {
         "\t Başarılı olacağınız meslekler: Öğretmenlik, müzisyenlik, yazarlık, doktorluk\n\n"
         "\t  Burcunuzdan olan ünlüler: Beyazıt Öztürk, Hidayet Türkoğlu, Beren Saat, Yuri Gagarin, Albert Einstein, Gorbachev\n\n",
   ];
+
+  static const List<String> BURC_KUCUK_RESIMLER = [
+    "koc1.png",
+    "boga2.png",
+    "ikizler3.png",
+    "yengec4.png",
+    "aslan5.png",
+    "basak6.png",
+    "terazi7.png",
+    "akrep8.png",
+    "yay9.png",
+    "oglak10.png",
+    "kova11.png",
+    "balik12.png",
+  ];
+
+  static const List<String> BURC_BUYUK_RESIMLER = [
+    "koc_buyuk1.png",
+    "boga_buyuk2.png",
+    "ikizler_buyuk3.png",
+    "yengec_buyuk4.png",
+    "aslan_buyuk5.png",
+    "basak_buyuk6.png",
+    "terazi_buyuk7.png",
+    "akrep_buyuk8.png",
+    "yay_buyuk9.png",
+    "oglak_buyuk10.png",
+    "kova_buyuk11.png",
+    "balik_buyuk12.png",
+  ];
 }

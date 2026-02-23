@@ -1,25 +1,23 @@
-import 'package:burclar_rehberi/burc_listesi.dart';
-import 'package:flutter/material.dart';
-import 'package:burclar_rehberi/burc_listesi.dart';
+import "package:flutter/material.dart";
+import "burc_listesi.dart";
 
 void main() {
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    Scaffold(
-      body: Center(
-        child: Image.asset("images/akrep_buyuk8.png"),
-      ),
-    );
-
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(primarySwatch: Colors.pink),
+      title: "Burç rehberi",
+      theme: ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: Colors.pink,
+        brightness: Brightness.light,
+      ),
       home: BurcListesi(),
     );
   }

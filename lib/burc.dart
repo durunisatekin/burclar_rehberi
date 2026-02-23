@@ -1,28 +1,19 @@
 class Burc {
-  final String _burcAdi;
-  final String _burcTarihi;
-  final String _burcDetayi;
-  final String _burcKucukResim;
-  final String _burcBuyukResim;
-  
-  get burcAdi => this._burcAdi;
 
-  get burcTarihi => this._burcTarihi;
+  final String burcAdi;
+  final String burcTarihi;
+  final String burcDetayi;
+  final String burcKucukResim ;
+  final String burcBuyukResim ;
 
-  get burcDetayi => this._burcDetayi;
-
-  get burcKucukResim => this._burcKucukResim;
-
-  get burcBuyukResim => this._burcBuyukResim;
-
-
-  Burc(this._burcAdi, this._burcTarihi, this._burcDetayi, this._burcKucukResim,
-      this._burcBuyukResim);
-
-  
+  const Burc ({
+    required this.burcAdi,
+    required this.burcTarihi,
+    required this.burcDetayi,
+    required this.burcKucukResim,
+    required this.burcBuyukResim,
+  });
 
   @override
-  String toString() {
-    return '$_burcAdi - $_burcBuyukResim';
+  String toString() => "$burcAdi - $burcBuyukResim" ;
   }
-}
