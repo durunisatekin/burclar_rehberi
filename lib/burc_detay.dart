@@ -27,8 +27,7 @@ class _BurcDetayState extends State<BurcDetay> {
     );
 
     setState(() {
-      appbarRengi =
-          paletteGenerator.vibrantColor?.color ??
+      appbarRengi = paletteGenerator.vibrantColor?.color ??
           paletteGenerator.dominantColor?.color ??
           Colors.pink;
     });
@@ -37,8 +36,7 @@ class _BurcDetayState extends State<BurcDetay> {
   @override
   Widget build(BuildContext context) {
     final textColor =
-        ThemeData.estimateBrightnessForColor(appbarRengi) ==
-                Brightness.dark
+        ThemeData.estimateBrightnessForColor(appbarRengi) == Brightness.dark
             ? Colors.white
             : Colors.black;
 
@@ -57,7 +55,6 @@ class _BurcDetayState extends State<BurcDetay> {
                   color: textColor,
                   fontWeight: FontWeight.bold,
                 ),
-                
               ),
               background: Hero(
                 tag: widget.secilenBurc.burcAdi,
