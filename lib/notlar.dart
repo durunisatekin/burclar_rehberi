@@ -186,7 +186,122 @@ DropdownButton(
 DatePicker kullanılır 
 Popup açılır vee tarih seçilir
 
-153-154
+153.Stepper Widget Temel Özellikleri 
+stepper = adım adım ilerleyen form yapısıdır
+
+Ne işe yarar ? 
+uzun formları bölmek , kullanıcıyı yönlendirmek , adım adım veri almak 
+
+Temel yapısı : 
+stepper(
+  currentStep: 0 ,
+  steps: [
+    Step(
+      title: Text("adım 1"),
+      content: Text("içerik 1 "),
+    ),
+    Step(
+      title: Text("adım 2"),
+      content: Text("içerik 2"),
+    ),
+  ],
+)
+(temel yapı bu şekilde ama bu çalışmaz çünkü stepper state ister)
+
+
+
+
+
+
+
+
+
+
+import 'package:flutter/material.dart';
+
+class GelismisStepper extends StatefulWidget { // yeni bir widget oluşturuyoruz ,adı : GelismisStepper
+  @override
+  State<GelismisStepper> createState() => _GelismisStepperState(); // flutter diyor ki "bu widget'ın state'i hangi class yönetecek?"
+  // cevap=  _GelismisStepperState
+}
+
+class _GelismisStepperState extends State<GelismisStepper> { // ekranı çizen , değişkenlerin yaşadığı yer , setState'in çalıştığı yer 
+
+  int aktifAdim = 0; // adım değişiyor -> UI değişiyor -> state gerekiyor.
+  // 0 = ad soyad 1 = email 2 = onay 
+  final _formKey = GlobalKey<FormState>(); // form'u kontrol etmek için anahtar 
+
+  TextEditingController adController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
+  // controller = TextField içindeki yazıyı kontrol eden şey 
+  @override
+  Widget build(BuildContext context) { // ekranı çizen fonksiyon 
+  // her setState'te burası tekrar çalışır 
+    return Scaffold( //  bu sayfa iskeleti (appbar + body falan burda olur)
+      appBar: AppBar(title: Text("Gelişmiş Stepper")),
+      body: Stepper( // stepper widget'ı başlıyor 
+        currentStep: aktifAdim, // aktifAdim değişkeni belirliyor
+        onStepContinue: () { // stepper'daki continue butonuna basınca çalışır 
+
+          if (_formKey.currentState!.validate()) { // tüm validator'ları kontrol ediyor e
+          // eğer bir hata varsa = false döner 
+          // hata yoksa = true döner 
+            setState(() {
+              if (aktifAdim < 2) {
+                aktifAdim++;
+              }
+            }); // aktifAdim'i 1 arttırıyor ve setState sayesinde ekran yenileniyor 
+          }
+
+        },
+        onStepCancel: () { // back butonu 
+          setState(() {
+            if (aktifAdim > 0) {
+              aktifAdim--; // adımı azaltıyor 
+            }
+          });
+        },
+        steps: [ // stepper'daki her adım burada 
+          Step(
+            title: Text("Ad Soyad"), // bu başlık 
+            content: Form(
+              key: _formKey, // form başlıyor , key neden var ? çünkü validate edeceğiz 
+              child: TextFormField(
+                controller: adController,
+                decoration: InputDecoration(labelText: "Ad Soyad"),
+                validator: (value) { // bu ne ? kullanıcı yazınca kontrol eden fonksiyon 
+                  if (value == null || value.isEmpty) {
+                    return "Bu alan boş olamaz";
+                  } // eğer boşsa hata mesajı döndür
+                  return null; 
+                },
+              ),
+            ),
+          ),
+          Step(
+            title: Text("Email"),
+            content: TextFormField(
+              controller: emailController,
+              decoration: InputDecoration(labelText: "Email"),
+              validator: (value) {
+                if (value == null || !value.contains("@")) { // @ yoksa hata ver 
+                  return "Geçerli bir email gir";
+                }
+                return null;
+              },
+            ),
+          ),
+          Step(
+            title: Text("Onay"),
+            content: Text("Bilgiler kaydedildi."),
+          ),
+        ],
+      ),
+    );
+  }
+} 
+
+
 
 
 
